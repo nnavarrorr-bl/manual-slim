@@ -1,0 +1,187 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --red:#EC0000;
+  --navy:#001F5B;
+  --navy-light:#003087;
+  --blue-mid:#1565C0;
+  --teal:#00BFA5;
+  --bg:#F5F7FA;
+  --white:#fff;
+  --text:#1A1A2E;
+  --muted:#6B7280;
+  --border:#E5E7EB;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);}
+
+.app{min-height:100vh;background:var(--bg);}
+
+.hero{background:linear-gradient(145deg,#001F5B 0%,#003087 60%,#1565C0 100%);padding:0;position:relative;overflow:hidden;}
+.hero-bg-circle{position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.04);top:-80px;right:-80px;}
+.hero-bg-circle2{position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(236,0,0,0.12);bottom:-60px;left:-40px;}
+.santander-strip{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:rgba(0,0,0,0.2);}
+.santander-strip .s-name{color:rgba(255,255,255,0.9);font-size:12px;font-weight:500;letter-spacing:0.5px;}
+.santander-logo{display:flex;align-items:center;gap:6px;}
+.s-dot{width:24px;height:24px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.s-dot i{font-size:12px;color:#fff;}
+.hero-body{padding:24px 20px 0;}
+.hero-label{display:inline-block;background:rgba(236,0,0,0.85);color:#fff;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:10px;}
+.hero-title{font-family:'DM Serif Display',serif;color:#fff;font-size:28px;line-height:1.15;margin-bottom:6px;}
+.hero-title span{color:#7EC8E3;}
+.hero-sub{color:rgba(255,255,255,0.65);font-size:13px;margin-bottom:20px;}
+.hero-img-wrap{display:flex;justify-content:center;gap:16px;padding-bottom:0;}
+.hero-img-wrap img{height:160px;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,0.4));animation:float 3s ease-in-out infinite;}
+.hero-img-wrap img:nth-child(2){animation-delay:0.5s;height:150px;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+.pills-row{display:flex;gap:8px;padding:16px 20px;overflow-x:auto;scrollbar-width:none;background:var(--white);border-bottom:1px solid var(--border);}
+.pills-row::-webkit-scrollbar{display:none;}
+.pill{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg);cursor:pointer;transition:all 0.2s;min-width:60px;}
+.pill i{font-size:20px;color:var(--muted);}
+.pill span{font-size:10px;font-weight:500;color:var(--muted);}
+.pill.active{background:var(--navy);border-color:var(--navy);}
+.pill.active i,.pill.active span{color:#fff;}
+
+.content{padding:20px;}
+
+.section{display:none;}
+.section.active{display:block;}
+
+/* CARDS */
+.card{background:var(--white);border-radius:16px;padding:20px;margin-bottom:14px;border:1px solid var(--border);}
+.card-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.card-icon{width:36px;height:36px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;}
+.card-icon i{font-size:18px;color:#fff;}
+.card-icon.red{background:var(--red);}
+.card-icon.teal{background:var(--teal);}
+.card-icon.green{background:#2E7D32;}
+.card-title{font-size:15px;font-weight:600;color:var(--text);}
+.card p{font-size:13px;color:var(--muted);line-height:1.65;}
+
+/* PHOTO FEATURE */
+.photo-feature{border-radius:14px;overflow:hidden;margin-bottom:14px;position:relative;}
+.photo-feature img{width:100%;height:200px;object-fit:cover;display:block;}
+.photo-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,31,91,0.9));padding:16px;}
+.photo-overlay h3{color:#fff;font-size:16px;font-weight:600;}
+.photo-overlay p{color:rgba(255,255,255,0.75);font-size:12px;margin-top:2px;}
+
+/* TEMP CARDS */
+.temp-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.temp-c{border-radius:14px;padding:14px 10px;text-align:center;border:1px solid var(--border);}
+.temp-c.cold{background:linear-gradient(135deg,#E3F2FD,#BBDEFB);}
+.temp-c.amb{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);}
+.temp-c.hot{background:linear-gradient(135deg,#FFF3E0,#FFE0B2);}
+.temp-c i{font-size:24px;display:block;margin-bottom:6px;}
+.temp-c.cold i{color:#1565C0;}
+.temp-c.amb i{color:#2E7D32;}
+.temp-c.hot i{color:#E65100;}
+.temp-c .tname{font-size:12px;font-weight:600;color:var(--text);}
+.temp-c .trange{font-size:11px;margin-top:3px;}
+.temp-c.cold .trange{color:#1976D2;}
+.temp-c.amb .trange{color:#388E3C;}
+.temp-c.hot .trange{color:#F57C00;}
+
+/* STEPS */
+.step{display:flex;gap:14px;margin-bottom:16px;align-items:flex-start;}
+.step-n{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;}
+.step-body .step-t{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.step-body .step-d{font-size:12px;color:var(--muted);line-height:1.5;}
+.step-connector{width:2px;height:16px;background:var(--border);margin:0 0 0 15px;}
+
+/* BENEFIT ITEMS */
+.benefit{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+.b-icon{width:40px;height:40px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.b-icon i{font-size:20px;color:#fff;}
+.b-title{font-size:13px;font-weight:600;color:var(--text);}
+.b-desc{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5;}
+
+/* PARTS */
+.part-img-wrap{border-radius:14px;background:linear-gradient(135deg,#001F5B,#003087);padding:24px;display:flex;justify-content:center;margin-bottom:14px;}
+.part-img-wrap img{height:160px;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.5));}
+.parts-list{display:flex;flex-direction:column;gap:10px;}
+.part-row{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:12px;padding:12px;}
+.part-num{width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.part-name{font-size:13px;font-weight:600;color:var(--text);}
+.part-desc{font-size:11px;color:var(--muted);margin-top:1px;}
+
+/* SPECS */
+.spec-group{margin-bottom:10px;}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);}
+.spec-row:last-child{border-bottom:none;}
+.spec-label{font-size:12px;color:var(--muted);}
+.spec-val{font-size:13px;font-weight:600;color:var(--navy);}
+
+/* CERT */
+.cert{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid #A5D6A7;}
+.cert i{font-size:24px;color:#2E7D32;flex-shrink:0;}
+.cert-name{font-size:13px;font-weight:600;color:#1B5E20;}
+.cert-code{font-size:11px;color:#388E3C;margin-top:2px;}
+
+/* TIP / WARN */
+.tip{background:#EEF6FF;border-left:3px solid var(--blue-mid);padding:10px 14px;border-radius:0 10px 10px 0;margin-top:10px;}
+.tip p{font-size:12px;color:#1565C0;line-height:1.5;}
+.warn{background:#FFF8E1;border-left:3px solid #F9A825;padding:10px 14px;border-radius:0 10px 10px 0;margin-top:10px;}
+.warn p{font-size:12px;color:#E65100;line-height:1.5;}
+
+/* FOOTER */
+.footer{background:var(--navy);padding:24px 20px;text-align:center;margin-top:8px;}
+.footer p{color:rgba(255,255,255,0.6);font-size:12px;line-height:1.7;}
+.footer strong{color:#fff;}
+.red-strip{width:40px;height:4px;background:var(--red);border-radius:2px;margin:10px auto 0;}
+</style>
+
+<div class="app">
+  <h2 class="sr-only">Manual interactivo del Dispensador Slim bebbia para Santander</h2>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg-circle"></div>
+    <div class="hero-bg-circle2"></div>
+    <div class="santander-strip">
+      <div class="santander-logo">
+        <div class="s-dot"><i class="ti ti-building-bank" aria-hidden="true"></i></div>
+        <span class="s-name">Banco Santander</span>
+      </div>
+      <span class="s-name" style="color:rgba(255,255,255,0.5);font-size:11px;">Guía de uso</span>
+    </div>
+    <div class="hero-body">
+      <div class="hero-label">bebbia by Rotoplas</div>
+      <h1 class="hero-title">Dispensador<br><span>Slim</span> 3T</h1>
+      <p class="hero-sub">Agua purificada · 3 temperaturas · Al instante</p>
+      <div class="hero-img-wrap">
+        <img src="https://i.imgur.com/HnxQWwL.png" alt="Dispensador Slim blanco" onerror="this.src='https://placehold.co/140x180/ffffff/003087?text=Slim+Blanco'">
+        <img src="https://i.imgur.com/QkL5xAA.png" alt="Dispensador Slim plata" onerror="this.src='https://placehold.co/120x170/cccccc/003087?text=Slim+Plata'">
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV PILLS -->
+  <div class="pills-row" role="tablist">
+    <div class="pill active" onclick="show('inicio',this)" role="tab">
+      <i class="ti ti-home" aria-hidden="true"></i><span>Inicio</span>
+    </div>
+    <div class="pill" onclick="show('partes',this)" role="tab">
+      <i class="ti ti-puzzle" aria-hidden="true"></i><span>Partes</span>
+    </div>
+    <div class="pill" onclick="show('uso',this)" role="tab">
+      <i class="ti ti-hand-click" aria-hidden="true"></i><span>Uso</span>
+    </div>
+    <div class="pill" onclick="show('temp',this)" role="tab">
+      <i class="ti ti-temperature" aria-hidden="true"></i><span>Temp.</span>
+    </div>
+    <div class="pill" onclick="show('specs',this)" role="tab">
+      <i class="ti ti-settings" aria-hidden="true"></i><span>Specs</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- INICIO -->
+    <div id="inicio" class="section active">
+      <div class="photo-feature">
+        <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=700&q=80" alt="Oficina con agua purificada">
+        <div class="photo-overlay">
+          <h3>Hidratación en tu espacio</h3>
+          <p>Agua purificada de
